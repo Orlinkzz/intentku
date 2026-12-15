@@ -1,0 +1,126 @@
+{
+  "correct": [
+    {
+      "text": "ongkir sameday ke medan bisa gan?",
+      "gold": "tanya_ongkir",
+      "pred": "tanya_ongkir",
+      "confidence": 0.9648
+    },
+    {
+      "text": "kak, sis kopi arabika 200gr coklat masih ready makasih sebelumnya",
+      "gold": "tanya_stok",
+      "pred": "tanya_stok",
+      "confidence": 0.9337
+    },
+    {
+      "text": "maas admin online jam berapa aja?",
+      "gold": "jam_operasional",
+      "pred": "jam_operasional",
+      "confidence": 0.9505
+    },
+    {
+      "text": "maas nomor rekeningnya dong buat bayar terima kasih",
+      "gold": "pembayaran",
+      "pred": "pembayaran",
+      "confidence": 0.8382
+    },
+    {
+      "text": "format ordernya gimana min?",
+      "gold": "cara_order",
+      "pred": "cara_order",
+      "confidence": 0.8974
+    },
+    {
+      "text": "bang jam tangan nya bau dan kotor pas sampai",
+      "gold": "komplain",
+      "pred": "komplain",
+      "confidence": 0.796
+    },
+    {
+      "text": "format ordernya gimana gan",
+      "gold": "cara_order",
+      "pred": "cara_order",
+      "confidence": 0.8499
+    },
+    {
+      "text": "mbaak admin online jam berapa aja?",
+      "gold": "jam_operasional",
+      "pred": "jam_operasional",
+      "confidence": 0.9517
+    },
+    {
+      "text": "pagi kak, saya tidak puas, lipstik matte tidak sesuai foto",
+      "gold": "komplain",
+      "pred": "komplain",
+      "confidence": 0.8553
+    },
+    {
+      "text": "format ordernya gimana mbak?",
+      "gold": "cara_order",
+      "pred": "cara_order",
+      "confidence": 0.8758
+    }
+  ],
+  "wrong": [
+    {
+      "text": "kaos polos hitam sisa berapa bang?",
+      "gold": "tanya_stok",
+      "pred": "tanya_harga",
+      "confidence": 0.8182
+    },
+    {
+      "text": "pengiriman ke Makassar berapa lama sis? paket saya belum gerak",
+      "gold": "status_pengiriman",
+      "pred": "tanya_ongkir",
+      "confidence": 0.7876
+    },
+    {
+      "text": "kak, baju batik merah sisa berapa admin dong",
+      "gold": "tanya_stok",
+      "pred": "tanya_harga",
+      "confidence": 0.6278
+    },
+    {
+      "text": "madu hutan coklat sisa berapa mas?",
+      "gold": "tanya_stok",
+      "pred": "tanya_harga",
+      "confidence": 0.8943
+    },
+    {
+      "text": "tuukar size L bisa ga sis?",
+      "gold": "retur_refund",
+      "pred": "tanya_harga",
+      "confidence": 0.282
+    },
+    {
+      "text": "kopi arabika 200gr putih sisa brp bang?",
+      "gold": "tanya_stok",
+      "pred": "tanya_harga",
+      "confidence": 0.9279
+    },
+    {
+      "text": "liipstik matte hitam sisa berapa gan ya",
+      "gold": "tanya_stok",
+      "pred": "tanya_harga",
+      "confidence": 0.7486
+    },
+    {
+      "text": "pengiriman ke Bekasi brp lama sis? paket saya belum gerak",
+      "gold": "status_pengiriman",
+      "pred": "tanya_ongkir",
+      "confidence": 0.8214
+    },
+    {
+      "text": "min, parfum 30ml putih sisa brp mbak dong",
+      "gold": "tanya_stok",
+      "pred": "tanya_harga",
+      "confidence": 0.9002
+    },
+    {
+      "text": "hai pengiriman ke Yogyakarta berapa lama admin? paket aku belum gerak",
+      "gold": "status_pengiriman",
+      "pred": "tanya_ongkir",
+      "confidence": 0.6258
+    }
+  ]
+}

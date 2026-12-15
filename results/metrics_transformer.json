@@ -1,0 +1,345 @@
+{
+  "model_name": "IntentKu v2",
+  "base_model": "indobenchmark/indobert-lite-base-p1",
+  "base_model_url": "https://huggingface.co/indobenchmark/indobert-lite-base-p1",
+  "labels": [
+    "cara_order",
+    "jam_operasional",
+    "komplain",
+    "pembayaran",
+    "retur_refund",
+    "sapaan_lainnya",
+    "status_pengiriman",
+    "tanya_harga",
+    "tanya_ongkir",
+    "tanya_stok"
+  ],
+  "sizes": {
+    "train": 1850,
+    "val": 372,
+    "test": 558
+  },
+  "hyperparameters": {
+    "epochs": 4,
+    "batch_size": 32,
+    "lr": 2e-05,
+    "max_len": 64,
+    "seed": 42,
+    "best_epoch": 4,
+    "precision": "bf16 autocast (CPU)"
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 2.0025,
+      "val_accuracy": 0.7043,
+      "val_macro_f1": 0.6816
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.6726,
+      "val_accuracy": 0.7876,
+      "val_macro_f1": 0.7813
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.1288,
+      "val_accuracy": 0.8495,
+      "val_macro_f1": 0.8429
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.0529,
+      "val_accuracy": 0.871,
+      "val_macro_f1": 0.8608
+    }
+  ],
+  "val": {
+    "accuracy": 0.871,
+    "macro_f1": 0.8608,
+    "per_class": {
+      "cara_order": {
+        "precision": 0.9394,
+        "recall": 0.8611,
+        "f1": 0.8986,
+        "support": 36
+      },
+      "jam_operasional": {
+        "precision": 0.9118,
+        "recall": 0.8611,
+        "f1": 0.8857,
+        "support": 36
+      },
+      "komplain": {
+        "precision": 0.8333,
+        "recall": 1.0,
+        "f1": 0.9091,
+        "support": 30
+      },
+      "pembayaran": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 36
+      },
+      "retur_refund": {
+        "precision": 0.8889,
+        "recall": 0.8889,
+        "f1": 0.8889,
+        "support": 36
+      },
+      "sapaan_lainnya": {
+        "precision": 0.9231,
+        "recall": 0.3333,
+        "f1": 0.4898,
+        "support": 36
+      },
+      "status_pengiriman": {
+        "precision": 0.973,
+        "recall": 1.0,
+        "f1": 0.9863,
+        "support": 36
+      },
+      "tanya_harga": {
+        "precision": 0.8387,
+        "recall": 0.963,
+        "f1": 0.8966,
+        "support": 54
+      },
+      "tanya_ongkir": {
+        "precision": 0.973,
+        "recall": 1.0,
+        "f1": 0.9863,
+        "support": 36
+      },
+      "tanya_stok": {
+        "precision": 0.5833,
+        "recall": 0.7778,
+        "f1": 0.6667,
+        "support": 36
+      }
+    }
+  },
+  "test": {
+    "accuracy": 0.9032,
+    "macro_f1": 0.8967,
+    "per_class": {
+      "cara_order": {
+        "precision": 0.8361,
+        "recall": 0.9444,
+        "f1": 0.887,
+        "support": 54
+      },
+      "jam_operasional": {
+        "precision": 1.0,
+        "recall": 0.963,
+        "f1": 0.9811,
+        "support": 54
+      },
+      "komplain": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 54
+      },
+      "pembayaran": {
+        "precision": 0.9643,
+        "recall": 1.0,
+        "f1": 0.9818,
+        "support": 54
+      },
+      "retur_refund": {
+        "precision": 1.0,
+        "recall": 0.963,
+        "f1": 0.9811,
+        "support": 54
+      },
+      "sapaan_lainnya": {
+        "precision": 0.931,
+        "recall": 1.0,
+        "f1": 0.9643,
+        "support": 54
+      },
+      "status_pengiriman": {
+        "precision": 1.0,
+        "recall": 0.6481,
+        "f1": 0.7865,
+        "support": 54
+      },
+      "tanya_harga": {
+        "precision": 0.7826,
+        "recall": 1.0,
+        "f1": 0.878,
+        "support": 72
+      },
+      "tanya_ongkir": {
+        "precision": 0.75,
+        "recall": 1.0,
+        "f1": 0.8571,
+        "support": 54
+      },
+      "tanya_stok": {
+        "precision": 1.0,
+        "recall": 0.4815,
+        "f1": 0.65,
+        "support": 54
+      }
+    }
+  },
+  "confusion_matrix": [
+    [
+      51,
+      0,
+      0,
+      0,
+      0,
+      3,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      52,
+      0,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      54,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      54,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      52,
+      0,
+      0,
+      2,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      54,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      35,
+      0,
+      18,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      72,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      54,
+      0
+    ],
+    [
+      10,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      18,
+      0,
+      26
+    ]
+  ],
+  "demo": [
+    {
+      "text": "kak sepatu running hitam ukuran 42 masih ada ga?",
+      "pred": "tanya_stok",
+      "confidence": 0.9496
+    },
+    {
+      "text": "min ongkir ke Surabaya berapa ya",
+      "pred": "tanya_ongkir",
+      "confidence": 0.9718
+    },
+    {
+      "text": "barang saya kok belum sampai, resinya mana?",
+      "pred": "status_pengiriman",
+      "confidence": 0.9312
+    },
+    {
+      "text": "bisa bayar pakai QRIS ga kak?",
+      "pred": "pembayaran",
+      "confidence": 0.9421
+    },
+    {
+      "text": "kecewa, barang datang rusak parah",
+      "pred": "komplain",
+      "confidence": 0.9439
+    }
+  ],
+  "meta": {
+    "method": "Fine-tuning indobenchmark/indobert-lite-base-p1 (IntentKu v2)",
+    "params_millions": 11.7,
+    "model_size_mb": 47.0,
+    "train_seconds": 1083,
+    "dataset": "synthetic templates, family-based split (same as v1)"
+  }
+}

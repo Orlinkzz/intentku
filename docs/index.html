@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IntentKu — Klasifikasi Intent Chat UMKM Bahasa Indonesia</title>
+<meta name="description" content="IntentKu mengklasifikasikan intent chat pelanggan UMKM Bahasa Indonesia ke 10 kelas. Demo interaktif di browser, perbandingan model klasik v1 vs IntentKu v2 (fine-tuning IndoBERT-lite).">
+<style>
+:root{--bg:#0f172a;--card:#1e293b;--text:#e2e8f0;--muted:#94a3b8;--accent:#38bdf8;--accent2:#a78bfa}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+header{padding:72px 0 40px;text-align:center}
+h1{font-size:clamp(2.2rem,6vw,3.4rem);margin:0 0 8px;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.tagline{color:var(--muted);font-size:1.15rem;max-width:640px;margin:0 auto}
+.btn{display:inline-block;margin:24px 6px 0;padding:10px 22px;border-radius:999px;background:var(--accent);color:#082f49;font-weight:600;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+section{padding:36px 0}
+h2{font-size:1.6rem;margin:0 0 16px}
+.card{background:var(--card);border-radius:16px;padding:24px}
+textarea{width:100%;padding:14px;border-radius:12px;border:1px solid #334155;background:#0b1220;color:var(--text);font-size:1rem;resize:vertical}
+.examples{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chip{border:1px solid #334155;background:#0b1220;color:var(--muted);border-radius:999px;padding:6px 14px;cursor:pointer;font-size:.9rem}
+.chip:hover{color:var(--text);border-color:var(--accent)}
+.bar-row{display:grid;grid-template-columns:170px 1fr 64px;gap:12px;align-items:center;margin:6px 0;font-size:.95rem}
+.bar{height:14px;background:#0b1220;border-radius:999px;overflow:hidden}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:999px;transition:width .35s}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:16px;overflow:hidden}
+th,td{padding:12px 16px;text-align:left;border-bottom:1px solid #334155}
+th{background:#16213a}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.intent{background:var(--card);border-radius:12px;padding:14px 16px}
+.intent b{color:var(--accent);font-family:ui-monospace,monospace;font-size:.95rem}
+.intent span{display:block;color:var(--muted);font-size:.9rem}
+.note{color:var(--muted);font-size:.95rem}
+footer{padding:40px 0 56px;text-align:center;color:var(--muted)}
+a{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>IntentKu</h1>
+  <p class="tagline">Klasifikasi intent chat pelanggan UMKM Bahasa Indonesia — mengenali maksud pesan WhatsApp pelanggan ke 10 kelas, untuk routing otomatis dan smart-reply di inbox.</p>
+  <a class="btn" href="#demo">Coba Demo</a>
+  <a class="btn ghost" href="https://github.com/Orlinkzz/intentku">GitHub</a>
+</header>
+
+<section id="demo">
+  <h2>Demo interaktif</h2>
+  <div class="card">
+    <p class="note" style="margin-top:0">Demo ini menjalankan model <b>v1 klasik</b> (TF-IDF + logistic regression, 320&nbsp;KB) langsung di browser Anda — tanpa server, teks tidak dikirim ke mana pun.</p>
+    <textarea id="input" rows="2" placeholder="Ketik chat pelanggan, mis. kak ini ready ga? ongkir ke Bandung berapa">kak sepatu running hitam ukuran 42 masih ada ga?</textarea>
+    <div class="examples" id="examples"></div>
+    <div id="result"><p class="note">Memuat model…</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>v1 Klasik vs IntentKu v2 (IndoBERT)</h2>
+  <table>
+    <tr><th></th><th>v1 — TF-IDF + Logistic Regression</th><th>IntentKu v2 — Fine-tuning IndoBERT-lite</th></tr>
+    <tr><td>Accuracy (test)</td><td>76,3%</td><td><b>90,3%</b></td></tr>
+    <tr><td>Macro F1 (test)</td><td>75,9%</td><td><b>89,7%</b></td></tr>
+    <tr><td>Ukuran model</td><td>320 KB</td><td>47 MB (11,7 jt parameter)</td></tr>
+    <tr><td>Inferensi</td><td>Browser / CPU &lt;1 ms</td><td>CPU server</td></tr>
+    <tr><td>Training</td><td>Dari nol (NumPy), ±2 menit</td><td>Fine-tuning 4 epoch di CPU, ±18 menit</td></tr>
+  </table>
+  <p class="note">IntentKu v2 unggul jauh di komplain (F1 0,49 → 1,00), sapaan_lainnya (0,44 → 0,96), dan retur_refund (0,65 → 0,98), tetapi kalah dari v1 di tanya_stok (0,72 → 0,65), tanya_ongkir (1,00 → 0,86), dan status_pengiriman (0,99 → 0,79) — kata kunci eksplisit seperti "ongkir"/"resi" memang wilayah TF-IDF. Demo browser memakai v1 karena ukurannya 320 KB; v2 untuk server.</p>
+  <p class="note">Evaluasi pada test set yang sama persis (558 contoh, split berbasis keluarga template — redaksi test tidak pernah muncul di training). Dataset sintetis buatan sendiri, bukan data pelanggan asli; performa di chat nyata akan berbeda.</p>
+</section>
+
+<section>
+  <h2>10 Intent</h2>
+  <div class="grid" id="intents"></div>
+</section>
+
+<section>
+  <h2>Cara kerja</h2>
+  <div class="card">
+    <p>Dataset 2.780 chat sintetis gaya WhatsApp (singkatan, bahasa santai, typo ringan) dibuat dari template + variasi slot, lalu di-split berbasis keluarga template: train 1.850 / val 372 / test 558.</p>
+    <p><b>v1</b> mengekstrak fitur TF-IDF word + character n-gram (8.924 fitur) dan melatih multinomial logistic regression dari nol. <b>IntentKu v2</b> mem-fine-tune <a href="https://huggingface.co/indobenchmark/indobert-lite-base-p1">indobenchmark/indobert-lite-base-p1</a> pada data yang sama. Kode training, dataset, dan hasil evaluasi lengkap ada di <a href="https://github.com/Orlinkzz/intentku">repo GitHub</a>.</p>
+  </div>
+</section>
+
+<footer>
+  IntentKu · MIT · <a href="https://github.com/Orlinkzz/intentku">github.com/Orlinkzz/intentku</a> · bagian dari <a href="https://senimankode.com/portfolio/intentku">portfolio SenimanKode</a>
+</footer>
+</div>
+
+<script>
+const INTENTS = {
+  tanya_harga:"Menanyakan harga produk",
+  tanya_stok:"Menanyakan ketersediaan stok",
+  cara_order:"Menanyakan cara memesan",
+  status_pengiriman:"Menanyakan status/resi pengiriman",
+  komplain:"Keluhan soal produk/layanan",
+  retur_refund:"Retur barang / minta refund",
+  tanya_ongkir:"Menanyakan ongkos kirim",
+  jam_operasional:"Menanyakan jam buka/admin online",
+  pembayaran:"Soal metode & bukti pembayaran",
+  sapaan_lainnya:"Sapaan & hal lain di luar kategori"
+};
+const EXAMPLES = [
+  "kak sepatu running hitam ukuran 42 masih ada ga?",
+  "min ongkir ke Surabaya berapa ya",
+  "barang saya kok belum sampai, resinya mana?",
+  "bisa bayar pakai QRIS ga kak?",
+  "kecewa, barang datang rusak parah",
+  "harga hijab voal per pcs berapa?",
+  "admin online jam berapa aja?",
+  "format ordernya gimana min?"
+];
+document.getElementById("intents").innerHTML = Object.entries(INTENTS)
+  .map(([k,v])=>`<div class="intent"><b>${k}</b><span>${v}</span></div>`).join("");
+const exBox = document.getElementById("examples");
+EXAMPLES.forEach(t=>{
+  const b=document.createElement("button"); b.className="chip"; b.textContent=t;
+  b.onclick=()=>{document.getElementById("input").value=t; run();};
+  exBox.appendChild(b);
+});
+
+// --- Inferensi v1: TF-IDF (word+char n-gram) + logistic regression, sama persis dengan model.py ---
+let MODEL=null;
+function features(text){
+  const words = text.toLowerCase().match(/[a-z0-9]+/g) || [];
+  const feats = [...words];
+  for(let i=0;i<words.length-1;i++) feats.push(words[i]+"_"+words[i+1]);
+  const joined = " " + words.join(" ") + " ";
+  for(const n of [3,4,5])
+    for(let i=0;i+n<=joined.length;i++) feats.push("#"+joined.slice(i,i+n));
+  return feats;
+}
+function predict(text){
+  const counts = {};
+  for(const f of features(text)) counts[f]=(counts[f]||0)+1;
+  const x = new Map();
+  let norm = 0;
+  for(const [f,c] of Object.entries(counts)){
+    const j = MODEL.vocab[f];
+    if(j===undefined) continue;
+    const v = (1+Math.log(c))*MODEL.idf[j];
+    x.set(j,v); norm += v*v;
+  }
+  norm = Math.sqrt(norm) || 1e-9;
+  const logits = MODEL.b.slice();
+  for(const [j,v] of x){
+    const w = MODEL.W[j], xv = v/Math.max(norm,1e-9);
+    for(let k=0;k<logits.length;k++) logits[k] += xv*w[k];
+  }
+  const m = Math.max(...logits);
+  const e = logits.map(v=>Math.exp(v-m));
+  const s = e.reduce((a,b)=>a+b,0);
+  return e.map(v=>v/s);
+}
+function run(){
+  if(!MODEL) return;
+  const text = document.getElementById("input").value;
+  const p = predict(text);
+  const order = p.map((v,i)=>[v,i]).sort((a,b)=>b[0]-a[0]).slice(0,5);
+  document.getElementById("result").innerHTML =
+    `<p style="margin:8px 0 14px">Intent terdeteksi: <b style="color:var(--accent)">${MODEL.labels[order[0][1]]}</b> (${(order[0][0]*100).toFixed(1)}%)</p>` +
+    order.map(([v,i])=>`<div class="bar-row"><span>${MODEL.labels[i]}</span><span class="bar"><i style="width:${(v*100).toFixed(1)}%"></i></span><span>${(v*100).toFixed(1)}%</span></div>`).join("");
+}
+document.getElementById("input").addEventListener("input", run);
+fetch("model-v1.json").then(r=>r.json()).then(m=>{MODEL=m; run();})
+  .catch(()=>{document.getElementById("result").innerHTML='<p class="note">Gagal memuat model.</p>';});
+</script>
+</body>
+</html>
