@@ -1,0 +1,126 @@
+{
+  "correct": [
+    {
+      "text": "ongkir sameday ke medan bisa gan?",
+      "gold": "tanya_ongkir",
+      "pred": "tanya_ongkir",
+      "confidence": 0.8541
+    },
+    {
+      "text": "pengiriman ke Makassar berapa lama sis? paket saya belum gerak",
+      "gold": "status_pengiriman",
+      "pred": "status_pengiriman",
+      "confidence": 0.5865
+    },
+    {
+      "text": "kak, sis kopi arabika 200gr coklat masih ready makasih sebelumnya",
+      "gold": "tanya_stok",
+      "pred": "tanya_stok",
+      "confidence": 0.774
+    },
+    {
+      "text": "maas admin online jam berapa aja?",
+      "gold": "jam_operasional",
+      "pred": "jam_operasional",
+      "confidence": 0.3374
+    },
+    {
+      "text": "maas nomor rekeningnya dong buat bayar terima kasih",
+      "gold": "pembayaran",
+      "pred": "pembayaran",
+      "confidence": 0.2043
+    },
+    {
+      "text": "format ordernya gimana min?",
+      "gold": "cara_order",
+      "pred": "cara_order",
+      "confidence": 0.9036
+    },
+    {
+      "text": "format ordernya gimana gan",
+      "gold": "cara_order",
+      "pred": "cara_order",
+      "confidence": 0.8989
+    },
+    {
+      "text": "mbaak admin online jam berapa aja?",
+      "gold": "jam_operasional",
+      "pred": "jam_operasional",
+      "confidence": 0.3377
+    },
+    {
+      "text": "format ordernya gimana mbak?",
+      "gold": "cara_order",
+      "pred": "cara_order",
+      "confidence": 0.8839
+    },
+    {
+      "text": "harga hijab voal per pcs berapa?",
+      "gold": "tanya_harga",
+      "pred": "tanya_harga",
+      "confidence": 0.941
+    }
+  ],
+  "wrong": [
+    {
+      "text": "kaos polos hitam sisa berapa bang?",
+      "gold": "tanya_stok",
+      "pred": "tanya_harga",
+      "confidence": 0.5361
+    },
+    {
+      "text": "bang jam tangan nya bau dan kotor pas sampai",
+      "gold": "komplain",
+      "pred": "tanya_harga",
+      "confidence": 0.3709
+    },
+    {
+      "text": "kak, baju batik merah sisa berapa admin dong",
+      "gold": "tanya_stok",
+      "pred": "tanya_harga",
+      "confidence": 0.5352
+    },
+    {
+      "text": "pagi kak, saya tidak puas, lipstik matte tidak sesuai foto",
+      "gold": "komplain",
+      "pred": "retur_refund",
+      "confidence": 0.4052
+    },
+    {
+      "text": "peermisi aku tidak puas, kaos polos tidak sesuai foto",
+      "gold": "komplain",
+      "pred": "retur_refund",
+      "confidence": 0.2963
+    },
+    {
+      "text": "bang aku pengen checkout sambal botol, langkahnya apa aja?",
+      "gold": "cara_order",
+      "pred": "sapaan_lainnya",
+      "confidence": 0.2802
+    },
+    {
+      "text": "madu hutan coklat sisa berapa mas?",
+      "gold": "tanya_stok",
+      "pred": "tanya_harga",
+      "confidence": 0.5807
+    },
+    {
+      "text": "permisi mbak, pengen tanya-tanya dulu boleh ya",
+      "gold": "sapaan_lainnya",
+      "pred": "tanya_harga",
+      "confidence": 0.4094
+    },
+    {
+      "text": "min, kak baju batik nya bau dan kotor pas sampai dong",
+      "gold": "komplain",
+      "pred": "tanya_harga",
+      "confidence": 0.3728
+    },
+    {
+      "text": "admin aku mau checkout gamis syari, langkahnya apa aja",
+      "gold": "cara_order",
+      "pred": "sapaan_lainnya",
+      "confidence": 0.3455
+    }
+  ]
+}

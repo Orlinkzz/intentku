@@ -1,0 +1,157 @@
+{
+  "labels": [
+    "cara_order",
+    "jam_operasional",
+    "komplain",
+    "pembayaran",
+    "retur_refund",
+    "sapaan_lainnya",
+    "status_pengiriman",
+    "tanya_harga",
+    "tanya_ongkir",
+    "tanya_stok"
+  ],
+  "sizes": {
+    "train": 1850,
+    "val": 372,
+    "test": 558
+  },
+  "features": 8924,
+  "val": {
+    "accuracy": 0.7097,
+    "macro_f1": 0.7182,
+    "per_class": {
+      "cara_order": {
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6667,
+        "support": 36
+      },
+      "jam_operasional": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 36
+      },
+      "komplain": {
+        "precision": 1.0,
+        "recall": 0.6667,
+        "f1": 0.8,
+        "support": 30
+      },
+      "pembayaran": {
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6667,
+        "support": 36
+      },
+      "retur_refund": {
+        "precision": 0.2353,
+        "recall": 0.2222,
+        "f1": 0.2286,
+        "support": 36
+      },
+      "sapaan_lainnya": {
+        "precision": 0.6061,
+        "recall": 0.5556,
+        "f1": 0.5797,
+        "support": 36
+      },
+      "status_pengiriman": {
+        "precision": 0.9474,
+        "recall": 1.0,
+        "f1": 0.973,
+        "support": 36
+      },
+      "tanya_harga": {
+        "precision": 0.4538,
+        "recall": 1.0,
+        "f1": 0.6243,
+        "support": 54
+      },
+      "tanya_ongkir": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 36
+      },
+      "tanya_stok": {
+        "precision": 0.9,
+        "recall": 0.5,
+        "f1": 0.6429,
+        "support": 36
+      }
+    }
+  },
+  "test": {
+    "accuracy": 0.7634,
+    "macro_f1": 0.7585,
+    "per_class": {
+      "cara_order": {
+        "precision": 0.7059,
+        "recall": 0.6667,
+        "f1": 0.6857,
+        "support": 54
+      },
+      "jam_operasional": {
+        "precision": 1.0,
+        "recall": 0.9444,
+        "f1": 0.9714,
+        "support": 54
+      },
+      "komplain": {
+        "precision": 0.9474,
+        "recall": 0.3333,
+        "f1": 0.4932,
+        "support": 54
+      },
+      "pembayaran": {
+        "precision": 0.9636,
+        "recall": 0.9815,
+        "f1": 0.9725,
+        "support": 54
+      },
+      "retur_refund": {
+        "precision": 0.68,
+        "recall": 0.6296,
+        "f1": 0.6538,
+        "support": 54
+      },
+      "sapaan_lainnya": {
+        "precision": 0.5758,
+        "recall": 0.3519,
+        "f1": 0.4368,
+        "support": 54
+      },
+      "status_pengiriman": {
+        "precision": 1.0,
+        "recall": 0.9815,
+        "f1": 0.9907,
+        "support": 54
+      },
+      "tanya_harga": {
+        "precision": 0.4932,
+        "recall": 1.0,
+        "f1": 0.6606,
+        "support": 72
+      },
+      "tanya_ongkir": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 54
+      },
+      "tanya_stok": {
+        "precision": 0.7826,
+        "recall": 0.6667,
+        "f1": 0.72,
+        "support": 54
+      }
+    }
+  },
+  "meta": {
+    "method": "TF-IDF word+char n-grams + multinomial logistic regression (NumPy)",
+    "dataset": "synthetic templates, family-based split",
+    "train_seconds": 109.3
+  }
+}
